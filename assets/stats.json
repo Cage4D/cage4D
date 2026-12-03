@@ -1,20 +1,20 @@
 {
-  "commits": 1311,
+  "commits": 1318,
   "prs": 3,
   "repos": 45,
   "stars": 0,
   "langs": [
     {
       "name": "typescript",
-      "pct": 59.6
+      "pct": 59.9
     },
     {
       "name": "solidity",
-      "pct": 23.9
+      "pct": 23.7
     },
     {
       "name": "css",
-      "pct": 6.5
+      "pct": 6.4
     },
     {
       "name": "javascript",
@@ -28,7 +28,7 @@
   "recent": [
     {
       "name": "cheque-book",
-      "pushedAt": "2026-12-01T12:59:14Z"
+      "pushedAt": "2026-12-02T14:07:33Z"
     },
     {
       "name": "avero",
@@ -47,5 +47,5 @@
       "pushedAt": "2026-11-16T16:18:29Z"
     }
   ],
-  "at": "2026-12-01"
+  "at": "2026-12-03"
 }
