@@ -1,7 +1,7 @@
 {
   "commits": 1318,
   "prs": 3,
-  "repos": 45,
+  "repos": 46,
   "stars": 0,
   "langs": [
     {
@@ -27,6 +27,10 @@
   ],
   "recent": [
     {
+      "name": "seige",
+      "pushedAt": "2026-12-04T05:12:51Z"
+    },
+    {
       "name": "cheque-book",
       "pushedAt": "2026-12-02T14:07:33Z"
     },
@@ -41,11 +45,7 @@
     {
       "name": "hongbao-drops",
       "pushedAt": "2026-11-22T07:55:55Z"
-    },
-    {
-      "name": "defi-stablecoin",
-      "pushedAt": "2026-11-16T16:18:29Z"
     }
   ],
-  "at": "2026-12-04"
+  "at": "2026-12-05"
 }
