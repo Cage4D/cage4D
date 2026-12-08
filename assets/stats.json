@@ -1,34 +1,34 @@
 {
-  "commits": 1333,
+  "commits": 1407,
   "prs": 3,
   "repos": 46,
   "stars": 0,
   "langs": [
     {
       "name": "typescript",
-      "pct": 60.7
+      "pct": 62.6
     },
     {
       "name": "solidity",
-      "pct": 23
+      "pct": 21.5
     },
     {
       "name": "css",
-      "pct": 6.7
+      "pct": 6.9
     },
     {
       "name": "javascript",
-      "pct": 5.2
+      "pct": 4.9
     },
     {
       "name": "html",
-      "pct": 3.4
+      "pct": 3.1
     }
   ],
   "recent": [
     {
       "name": "cheque-book",
-      "pushedAt": "2026-12-07T12:38:18Z"
+      "pushedAt": "2026-12-08T11:27:20Z"
     },
     {
       "name": "seige",
@@ -47,5 +47,5 @@
       "pushedAt": "2026-11-22T07:55:55Z"
     }
   ],
-  "at": "2026-12-07"
+  "at": "2026-12-08"
 }
