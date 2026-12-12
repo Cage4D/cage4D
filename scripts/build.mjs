@@ -272,12 +272,15 @@ ${labels}`;
 
 // ---- stats ------------------------------------------------------------------
 
+const PRIVATE_LANGS_FILE = join(OUT, "langs-private.json");
+
 async function fetchStats() {
   const token = process.env.GITHUB_TOKEN;
   if (!token) return null;
   const q = `query($l:String!){user(login:$l){
     contributionsCollection{totalCommitContributions totalPullRequestContributions}
-    repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{stargazerCount
+    repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{stargazerCount}}
+    code:repositories(first:100,ownerAffiliations:OWNER,isFork:false){nodes{isPrivate
       languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
     recent:repositories(first:6,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){nodes{name pushedAt}}}}`;
   const r = await fetch("https://api.github.com/graphql", {
@@ -290,10 +293,23 @@ async function fetchStats() {
   const u = j.data.user;
   const langs = {};
   let stars = 0;
-  for (const n of u.repositories.nodes) {
-    stars += n.stargazerCount;
-    for (const e of n.languages.edges) langs[e.node.name] = (langs[e.node.name] ?? 0) + e.size;
+  for (const n of u.repositories.nodes) stars += n.stargazerCount;
+  // Languages count every owned non-fork repo, private ones included. The Action's
+  // token only sees public repos, so private totals come from PRIVATE_LANGS_FILE,
+  // which a local run (with a token that can read private repos) refreshes.
+  // Only bytes per language are stored; private repo names never leave this function.
+  const priv = {};
+  let sawPrivate = false;
+  for (const n of u.code.nodes) {
+    if (n.isPrivate) sawPrivate = true;
+    const into = n.isPrivate ? priv : langs;
+    for (const e of n.languages.edges) into[e.node.name] = (into[e.node.name] ?? 0) + e.size;
   }
+  if (sawPrivate) writeFileSync(PRIVATE_LANGS_FILE, JSON.stringify(Object.fromEntries(
+    Object.entries(priv).sort((a, b) => b[1] - a[1])), null, 2) + "\n");
+  const saved = sawPrivate ? priv
+    : existsSync(PRIVATE_LANGS_FILE) ? JSON.parse(readFileSync(PRIVATE_LANGS_FILE, "utf8")) : {};
+  for (const [name, size] of Object.entries(saved)) langs[name] = (langs[name] ?? 0) + size;
   const sum = Object.values(langs).reduce((a, b) => a + b, 0) || 1;
   const top = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 5)
     .map(([name, s]) => ({ name: name.toLowerCase(), pct: Math.round((s / sum) * 1000) / 10 }));
@@ -318,21 +334,14 @@ const metrics = (d) => [
   ["public repos", d ? d.repos : "—"],
   ["stars", d ? d.stars : "—"],
 ];
-// Optional extra rows from the LANG_EXTRA environment variable ("name:pct,name:pct").
-const EXTRA_LANGS = (process.env.LANG_EXTRA ?? "").split(",").map((s) => s.trim()).filter(Boolean)
-  .map((s) => { const i = s.lastIndexOf(":"); return { name: s.slice(0, i).trim().toLowerCase(), pct: Number(s.slice(i + 1)) }; })
-  .filter((l) => l.name && Number.isFinite(l.pct) && l.pct > 0);
 const langsOf = (d) => {
   if (!d?.langs?.length) return [];
-  // The fetched languages share whatever the extra rows leave, so the rows add up to 100%.
-  const extra = new Set(EXTRA_LANGS.map((l) => l.name));
-  const rest = d.langs.filter((l) => !extra.has(l.name));
-  const room = 100 - EXTRA_LANGS.reduce((a, l) => a + l.pct, 0);
-  const total = rest.reduce((a, l) => a + l.pct, 0) || 1;
-  const scaled = rest.map((l) => ({ name: l.name, pct: Math.round((l.pct / total) * room * 10) / 10 }));
-  // Put any rounding leftover on the largest row so the total is exactly 100.
-  if (scaled.length) scaled[0].pct = Math.round((scaled[0].pct + room - scaled.reduce((a, l) => a + l.pct, 0)) * 10) / 10;
-  return [...scaled, ...EXTRA_LANGS].sort((a, b) => b.pct - a.pct);
+  // Scale the top rows so they add up to exactly 100%.
+  const total = d.langs.reduce((a, l) => a + l.pct, 0) || 1;
+  const rows = d.langs.map((l) => ({ name: l.name, pct: Math.round((l.pct / total) * 1000) / 10 }));
+  // Put any rounding leftover on the largest row.
+  rows[0].pct = Math.round((rows[0].pct + 100 - rows.reduce((a, l) => a + l.pct, 0)) * 10) / 10;
+  return rows;
 };
 
 // Language bars in the log: a thin dim track, a brighter fill and an end tick.
