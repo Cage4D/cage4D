@@ -311,7 +311,7 @@ async function fetchStats() {
     : existsSync(PRIVATE_LANGS_FILE) ? JSON.parse(readFileSync(PRIVATE_LANGS_FILE, "utf8")) : {};
   for (const [name, size] of Object.entries(saved)) langs[name] = (langs[name] ?? 0) + size;
   const sum = Object.values(langs).reduce((a, b) => a + b, 0) || 1;
-  const top = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 5)
+  const top = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 7)
     .map(([name, s]) => ({ name: name.toLowerCase(), pct: Math.round((s / sum) * 1000) / 10 }));
   return {
     commits: u.contributionsCollection.totalCommitContributions,
