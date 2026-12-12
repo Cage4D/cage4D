@@ -1,34 +1,34 @@
 {
-  "commits": 1401,
+  "commits": 1412,
   "prs": 3,
   "repos": 48,
   "stars": 0,
   "langs": [
     {
       "name": "typescript",
-      "pct": 62.6
+      "pct": 63.1
     },
     {
       "name": "solidity",
-      "pct": 21.2
+      "pct": 20
     },
     {
       "name": "css",
-      "pct": 6.8
+      "pct": 6.4
     },
     {
       "name": "javascript",
-      "pct": 5
+      "pct": 4.7
     },
     {
       "name": "html",
-      "pct": 3.1
+      "pct": 2.9
     }
   ],
   "recent": [
     {
       "name": "selo",
-      "pushedAt": "2026-12-11T19:09:34Z"
+      "pushedAt": "2026-12-12T17:23:43Z"
     },
     {
       "name": "seige",
@@ -47,5 +47,5 @@
       "pushedAt": "2026-11-30T17:49:50Z"
     }
   ],
-  "at": "2026-12-11"
+  "at": "2026-12-12"
 }
