@@ -1,42 +1,46 @@
 {
-  "commits": 1418,
-  "prs": 3,
+  "commits": 1428,
+  "prs": 4,
   "repos": 48,
   "stars": 0,
   "langs": [
     {
       "name": "typescript",
-      "pct": 45.4
-    },
-    {
-      "name": "solidity",
-      "pct": 22
+      "pct": 50.6
     },
     {
       "name": "html",
-      "pct": 20.2
+      "pct": 21.8
+    },
+    {
+      "name": "solidity",
+      "pct": 13.6
     },
     {
       "name": "css",
-      "pct": 5.4
+      "pct": 6.4
     },
     {
       "name": "javascript",
-      "pct": 5
+      "pct": 5.4
     },
     {
       "name": "aiken",
-      "pct": 1
+      "pct": 1.1
     },
     {
-      "name": "python",
+      "name": "shell",
       "pct": 0.3
     }
   ],
   "recent": [
     {
       "name": "selo",
-      "pushedAt": "2026-12-12T19:26:51Z"
+      "pushedAt": "2026-12-13T11:31:29Z"
+    },
+    {
+      "name": "paper-trail",
+      "pushedAt": "2026-12-12T19:34:25Z"
     },
     {
       "name": "seige",
@@ -49,11 +53,7 @@
     {
       "name": "cheque-book",
       "pushedAt": "2026-12-08T20:01:41Z"
-    },
-    {
-      "name": "avero",
-      "pushedAt": "2026-11-30T17:49:50Z"
     }
   ],
-  "at": "2026-12-12"
+  "at": "2026-12-13"
 }
