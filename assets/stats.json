@@ -1,39 +1,51 @@
 {
-  "commits": 1472,
+  "commits": 1584,
   "prs": 5,
-  "repos": 48,
+  "repos": 51,
   "stars": 0,
   "langs": [
     {
       "name": "typescript",
-      "pct": 50.6
+      "pct": 49.7
     },
     {
       "name": "html",
-      "pct": 21.8
+      "pct": 19.5
     },
     {
       "name": "solidity",
-      "pct": 13.6
+      "pct": 12.2
     },
     {
       "name": "css",
-      "pct": 6.4
+      "pct": 6.2
+    },
+    {
+      "name": "python",
+      "pct": 5.5
     },
     {
       "name": "javascript",
-      "pct": 5.4
+      "pct": 5.1
     },
     {
       "name": "aiken",
-      "pct": 1.1
-    },
-    {
-      "name": "shell",
-      "pct": 0.3
+      "pct": 1
     }
   ],
   "recent": [
+    {
+      "name": "snipbin",
+      "pushedAt": "2026-12-20T09:14:48Z"
+    },
+    {
+      "name": "proofmark",
+      "pushedAt": "2026-12-20T09:11:38Z"
+    },
+    {
+      "name": "rowproof",
+      "pushedAt": "2026-12-19T20:38:05Z"
+    },
     {
       "name": "selo",
       "pushedAt": "2026-12-15T09:00:56Z"
@@ -41,19 +53,7 @@
     {
       "name": "paper-trail",
       "pushedAt": "2026-12-12T19:34:25Z"
-    },
-    {
-      "name": "seige",
-      "pushedAt": "2026-12-10T03:05:49Z"
-    },
-    {
-      "name": "countersign",
-      "pushedAt": "2026-12-08T20:22:07Z"
-    },
-    {
-      "name": "cheque-book",
-      "pushedAt": "2026-12-08T20:01:41Z"
     }
   ],
-  "at": "2026-12-19"
+  "at": "2026-12-20"
 }
