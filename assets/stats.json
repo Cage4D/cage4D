@@ -1,32 +1,32 @@
 {
-  "commits": 1718,
+  "commits": 1752,
   "prs": 12,
   "repos": 53,
   "stars": 0,
   "langs": [
     {
       "name": "typescript",
-      "pct": 50.3
+      "pct": 50.9
     },
     {
       "name": "html",
-      "pct": 17.1
+      "pct": 16.9
     },
     {
       "name": "solidity",
-      "pct": 10.5
+      "pct": 10.4
     },
     {
       "name": "python",
-      "pct": 8.6
+      "pct": 8.4
     },
     {
       "name": "css",
-      "pct": 6.5
+      "pct": 6.4
     },
     {
       "name": "javascript",
-      "pct": 4.7
+      "pct": 4.8
     },
     {
       "name": "aiken",
@@ -36,11 +36,11 @@
   "recent": [
     {
       "name": "proofmark",
-      "pushedAt": "2026-12-24T12:07:26Z"
+      "pushedAt": "2026-12-26T07:25:52Z"
     },
     {
       "name": "keel",
-      "pushedAt": "2026-12-24T08:32:16Z"
+      "pushedAt": "2026-12-25T23:04:47Z"
     },
     {
       "name": "bullet",
@@ -55,5 +55,5 @@
       "pushedAt": "2026-12-20T15:16:35Z"
     }
   ],
-  "at": "2026-12-25"
+  "at": "2026-12-26"
 }
