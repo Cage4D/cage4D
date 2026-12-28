@@ -1,7 +1,7 @@
 {
-  "commits": 1762,
+  "commits": 1731,
   "prs": 12,
-  "repos": 53,
+  "repos": 54,
   "stars": 0,
   "langs": [
     {
@@ -35,6 +35,10 @@
   ],
   "recent": [
     {
+      "name": "humbug-coupons",
+      "pushedAt": "2026-12-28T10:14:21Z"
+    },
+    {
       "name": "keel",
       "pushedAt": "2026-12-26T17:09:07Z"
     },
@@ -49,11 +53,7 @@
     {
       "name": "rowproof",
       "pushedAt": "2026-12-20T20:06:20Z"
-    },
-    {
-      "name": "snipbin",
-      "pushedAt": "2026-12-20T15:16:35Z"
     }
   ],
-  "at": "2026-12-27"
+  "at": "2026-12-28"
 }
